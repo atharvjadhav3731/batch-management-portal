@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "9c4e2b17-6d3a-4f88-a102-8b7c6d5e4f3a",
+    "name": "batch-management-portal",
+    "description": "Postman collection for testing all REST endpoints of BatchManagementPortal.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "batchId",
+      "value": "6772b1c4e8a90f1234567890",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/check",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "check"
+          ]
+        },
+        "description": "Checks whether BatchManagementPortal is running."
+      },
+      "response": []
+    },
+    {
+      "name": "Add Batch",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Pre-Placement Activity\",\n  \"fees\": 21000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/batches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches"
+          ]
+        },
+        "description": "Creates a new batch entry in MongoDB."
+      },
+      "response": []
+    },
+    {
+      "name": "Display All Batches",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/batches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches"
+          ]
+        },
+        "description": "Retrieves all batch entries."
+      },
+      "response": []
+    },
+    {
+      "name": "Search Batch by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/batches/id/{{batchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches",
+            "id",
+            "{{batchId}}"
+          ]
+        },
+        "description": "Retrieves a single batch entry by its MongoDB ObjectId."
+      },
+      "response": []
+    },
+    {
+      "name": "Update Batch by ID",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Pre-Placement Activity Pro\",\n  \"fees\": 24000\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/batches/id/{{batchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches",
+            "id",
+            "{{batchId}}"
+          ]
+        },
+        "description": "Updates batch name and fees for an existing ObjectId."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Batch by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/batches/id/{{batchId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "batches",
+            "id",
+            "{{batchId}}"
+          ]
+        },
+        "description": "Deletes an existing batch entry by its MongoDB ObjectId."
+      },
+      "response": []
+    }
+  ]
+}
